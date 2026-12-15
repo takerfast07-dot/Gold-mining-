@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Gold Corp. — Gold producer and developer</title>
+<meta name="description" content="Mid-tier gold producer with four operating mines and two development assets. Investor centre, operations and news.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #14110a;
+    --fg-muted: #6b7280;
+    --card: #ffffff;
+    --muted: #f4f4f2;
+    --input: #ffffff;
+    --border: #e3e2dd;
+    --border-hover: #b8860b;
+    --gold: #c9a227;
+    --gold-deep: #b8860b;
+    --green: #16a34a;
+    --chart-grid: #e5e7eb;
+    --chart-tick: #6b7280;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f;
+      --fg: #f2efe6;
+      --fg-muted: #a19d92;
+      --card: #1b1a15;
+      --muted: #232118;
+      --input: #1b1a15;
+      --border: #33302a;
+      --border-hover: #c9a227;
+      --chart-grid: #33302a;
+      --chart-tick: #a19d92;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .site { max-width: 700px; margin: 0 auto; padding: 0 18px; }
+  .ph { border-bottom: 1px dashed var(--gold); color: var(--fg); }
+  .topbar { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--fg-muted); border-bottom: 1px solid var(--border); padding: 10px 0 6px; gap: 10px; flex-wrap: wrap; }
+  .tb-left { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
+  .tb-sep { opacity: .4; }
+  .up { color: var(--green); }
+  .tb-right a { color: var(--fg-muted); text-decoration: none; }
+  .tb-right a:hover { color: var(--fg); }
+  .masthead { display: flex; justify-content: space-between; align-items: center; padding: 16px 0 12px; border-bottom: 2px solid var(--gold); flex-wrap: wrap; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+  .brand-name { font-size: 15px; font-weight: 500; }
+  .brand-sub { font-size: 11px; color: var(--fg-muted); }
+  .nav { display: flex; gap: 2px; flex-wrap: wrap; }
+  .nav button { background: none; border: 0; padding: 6px 10px; font-size: 12px; color: var(--fg-muted); cursor: pointer; font-family: inherit; border-radius: 4px; }
+  .nav button:hover { background: var(--muted); color: var(--fg); }
+  .nav button.on { color: var(--fg); background: var(--muted); font-weight: 500; }
+  .page { display: none; padding: 24px 0 8px; }
+  .page.on { display: block; }
+  .eyebrow { font-size: 11px; color: var(--gold-deep); margin-bottom: 8px; }
+  h1 { font-size: 30px; line-height: 1.2; font-weight: 500; margin: 0 0 14px; letter-spacing: -.01em; }
+  h2 { font-size: 24px; font-weight: 500; margin: 0 0 12px; line-height: 1.25; }
+  h3 { font-size: 13px; font-weight: 500; margin: 0 0 10px; }
+  h4 { font-size: 14px; font-weight: 500; margin: 0; }
+  .sh { margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .lead { color: var(--fg-muted); font-size: 14px; max-width: 60ch; margin: 0 0 16px; }
+  .body { font-size: 13px; color: var(--fg-muted); margin: 0; }
+  .mt { margin-top: 12px; } .mt6 { margin-top: 6px; }
+  .note { font-size: 11px; color: var(--fg-muted); margin-top: 14px; }
+  .btns { display: flex; gap: 8px; margin: 18px 0 0; flex-wrap: wrap; }
+  .btn { font-family: inherit; font-size: 12px; padding: 9px 16px; border-radius: 4px; border: 1px solid var(--border); background: transparent; color: var(--fg); cursor: pointer; }
+  .btn:hover { border-color: var(--border-hover); }
+  .btn.primary { background: var(--gold); color: #14110a; border-color: var(--gold); font-weight: 500; }
+  .btn.primary:hover { background: #d8b53a; }
+  .btn.full { width: 100%; margin-top: 4px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 24px 0 20px; }
+  .stat { background: var(--card); padding: 12px; }
+  .sv { font-size: 18px; font-weight: 500; }
+  .sv2 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+  .sl { font-size: 11px; color: var(--fg-muted); line-height: 1.4; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card { border: 1px solid var(--border); background: var(--card); padding: 14px; border-radius: 6px; }
+  .card.small { padding: 12px; }
+  .ticks { margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--fg-muted); }
+  .ticks li { padding: 5px 0 5px 16px; position: relative; border-bottom: 1px solid var(--border); }
+  .ticks li:last-child { border: 0; }
+  .ticks li:before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+  .date { font-size: 11px; color: var(--fg-muted); }
+  .rel { font-size: 13px; margin: 6px 0 8px; }
+  .link { font-size: 12px; color: var(--gold-deep); text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .phead { border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 18px; }
+  .person { text-align: center; }
+  .av { width: 100%; aspect-ratio: 1; background: var(--muted); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 6px; }
+  .pn { font-size: 12px; font-weight: 500; }
+  .pr { font-size: 11px; color: var(--fg-muted); }
+  .asset { border: 1px solid var(--border); border-radius: 6px; padding: 14px; background: var(--card); }
+  .arow { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .tag { font-size: 10px; padding: 2px 7px; border-radius: 3px; }
+  .tag.prod { background: rgba(22,163,74,.14); color: var(--green); }
+  .tag.dev { background: rgba(201,162,39,.18); color: var(--gold-deep); }
+  .meta { font-size: 11px; color: var(--fg-muted); margin-bottom: 10px; }
+  .bar { height: 3px; background: var(--muted); margin-bottom: 10px; }
+  .bar i { display: block; height: 3px; background: var(--gold); }
+  .bar i.dim { background: #9ca3af; }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 4px 0; border-top: 1px solid var(--border); color: var(--fg-muted); }
+  .legend { display: flex; gap: 14px; font-size: 11px; color: var(--fg-muted); margin-bottom: 8px; flex-wrap: wrap; }
+  .legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 4px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .tbl th { text-align: left; font-weight: 500; font-size: 11px; color: var(--fg-muted); border-bottom: 1px solid var(--border); padding: 6px 0; }
+  .tbl td { padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .tbl td:last-child, .tbl th:last-child { text-align: right; }
+  .doc { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .feed { border-top: 1px solid var(--border); }
+  .feedrow { display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg); font-size: 13px; }
+  .feedrow:hover { background: var(--muted); }
+  .feedrow .date { flex: 0 0 88px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; color: var(--fg-muted); margin-bottom: 4px; }
+  .field input, .field textarea { width: 100%; font-family: inherit; font-size: 13px; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--input); color: var(--fg); resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+  .ok { font-size: 12px; color: var(--green); margin-top: 8px; }
+  .foot { border-top: 2px solid var(--gold); margin-top: 28px; padding: 16px 0 24px; }
+  .fgrid { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .flinks { display: flex; gap: 14px; font-size: 12px; flex-wrap: wrap; }
+  .flinks a { color: var(--fg-muted); text-decoration: none; }
+  .flinks a:hover { color: var(--fg); }
+  .disc { font-size: 11px; color: var(--fg-muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  .copy { font-size: 11px; color: var(--fg-muted); padding-top: 8px; }
+  @media (max-width: 620px) {
+    .stats, .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+    .grid2 { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="site">
+
+  <div class="topbar">
+    <div class="tb-left"><span class="dot"></span> Gold spot <span class="ph">$2,870</span> /oz <span class="tb-sep">|</span> <span class="ph">TSX: MGD</span> <span class="up">+1.4%</span></div>
+    <div class="tb-right"><a href="#investors" data-go="investors">Investor relations</a></div>
+  </div>
+
+  <header class="masthead">
+    <a href="#home" class="brand" data-go="home">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c9a227" stroke-width="1.5"><path d="M3 20h18M6 20l3-11 3 5 3-8 3 14"/></svg>
+      <div>
+        <div class="brand-name ph">[Meridian Gold Corp.]</div>
+        <div class="brand-sub">Gold producer &amp; developer</div>
+      </div>
+    </a>
+    <nav class="nav" id="nav">
+      <button data-go="home" class="on">Home</button>
+      <button data-go="about">About</button>
+      <button data-go="operations">Operations</button>
+      <button data-go="investors">Investors</button>
+      <button data-go="news">News</button>
+      <button data-go="contact">Contact</button>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <section class="page on" id="page-home">
+    <div class="hero">
+      <div class="eyebrow">Responsible gold production since <span class="ph">[2009]</span></div>
+      <h1>Producing gold.<br>Compounding value per ounce.</h1>
+      <p class="lead">A mid-tier gold producer with <span class="ph">[four]</span> operating mines in <span class="ph">[jurisdiction]</span>, a disciplined capital allocation framework, and a growing reserve base — built for long-term shareholders.</p>
+      <div class="btns">
+        <button class="btn primary" data-go="investors">Investor centre</button>
+        <button class="btn" data-go="operations">Our operations</button>
+      </div>
+      <div class="note">All figures are illustrative placeholders pending final site copy.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="sv ph">1.24 Moz</div><div class="sl">2026 production guidance</div></div>
+      <div class="stat"><div class="sv ph">2.8 Moz</div><div class="sl">Proven &amp; probable reserves</div></div>
+      <div class="stat"><div class="sv ph">$1,180</div><div class="sl">All-in sustaining cost /oz</div></div>
+      <div class="stat"><div class="sv ph">12 yrs</div><div class="sl">Reserve life of mine</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Investment case</h3>
+        <ul class="ticks">
+          <li>Free cash flow positive at <span class="ph">[$1,650]</span>/oz gold</li>
+          <li><span class="ph">[62%]</span> of revenue from Tier-1 jurisdictions</li>
+          <li>Net debt / EBITDA of <span class="ph">[0.4x]</span>, declining</li>
+          <li>Dividend plus buyback framework since <span class="ph">[2021]</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Latest release</h3>
+        <div class="date ph">[12 Dec 2026]</div>
+        <p class="rel"><span class="ph">[Meridian Gold reports Q4 production of 318 koz and reaffirms full-year guidance]</span></p>
+        <a href="#news" class="link" data-go="news">All news releases &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="page" id="page-about">
+    <div class="phead">
+      <div class="eyebrow">About us</div>
+      <h2>Built on operating discipline</h2>
+      <p class="lead">Placeholder overview: two or three sentences on the company's history, strategy and operating philosophy. Keep it factual and specific — investors read this page to judge management.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Strategy</h3>
+        <p class="body">Placeholder. Describe the three pillars: (1) optimise existing assets, (2) grow reserves through near-mine exploration, (3) pursue accretive M&amp;A only where it clears the hurdle rate.</p>
+      </div>
+      <div class="card">
+        <h3>Governance</h3>
+        <p class="body">Placeholder. Board composition, independence, committees, and the code of conduct. Link the actual governance documents here.</p>
+      </div>
+    </div>
+
+    <h3 class="sh">Leadership</h3>
+    <div class="grid4">
+      <div class="person"><div class="av"></div><div class="pn ph">[Name]</div><div class="pr">President &amp; CEO</div></div>
+      <div class="person"><div class="av"></div><div class="pn ph">[Name]</div><div class="pr">CFO</div></div>
+      <div class="person"><div class="av"></div><div class="pn ph">[Name]</div><div class="pr">COO</div></div>
+      <div class="person"><div class="av"></div><div class="pn ph">[Name]</div><div class="pr">VP Exploration</div></div>
+    </div>
+
+    <h3 class="sh">Sustainability</h3>
+    <div class="grid3">
+      <div class="card small"><div class="sv2 ph">[38%]</div><div class="sl">Scope 1+2 emissions intensity reduction vs. <span class="ph">[2019]</span></div></div>
+      <div class="card small"><div class="sv2 ph">[94%]</div><div class="sl">Water recycled at operating sites</div></div>
+      <div class="card small"><div class="sv2 ph">[2,400]</div><div class="sl">Local jobs supported</div></div>
+    </div>
+    <p class="body mt">Placeholder. Link the sustainability report, TCFD disclosure and permitting record here. Say plainly where the company operates and under which regulatory regimes.</p>
+  </section>
+
+  <!-- OPERATIONS -->
+  <section class="page" id="page-operations">
+    <div class="phead">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Operating mines and development assets</h2>
+      <p class="lead">Four producing assets and two development projects. Each card should carry stage, ownership, jurisdiction and a link to the technical report.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="asset">
+        <div class="arow"><h4 class="ph">[Asset name]</h4><span class="tag prod">Producing</span></div>
+        <div class="meta"><span class="ph">[Jurisdiction]</span> &middot; <span class="ph">[100%]</span> owned &middot; open pit</div>
+        <div class="bar"><i style="width:78%"></i></div>
+        <div class="kv"><span>2026 guidance</span><span class="ph">[410 koz]</span></div>
+        <div class="kv"><span>AISC</span><span class="ph">[$1,090/oz]</span></div>
+        <div class="kv"><span>Mine life</span><span class="ph">[9 yrs]</span></div>
+      </div>
+      <div class="asset">
+        <div class="arow"><h4 class="ph">[Asset name]</h4><span class="tag prod">Producing</span></div>
+        <div class="meta"><span class="ph">[Jurisdiction]</span> &middot; <span class="ph">[85%]</span> owned &middot; underground</div>
+        <div class="bar"><i style="width:64%"></i></div>
+        <div class="kv"><span>2026 guidance</span><span class="ph">[335 koz]</span></div>
+        <div class="kv"><span>AISC</span><span class="ph">[$1,145/oz]</span></div>
+        <div class="kv"><span>Mine life</span><span class="ph">[7 yrs]</span></div>
+      </div>
+      <div class="asset">
+        <div class="arow"><h4 class="ph">[Asset name]</h4><span class="tag prod">Producing</span></div>
+        <div class="meta"><span class="ph">[Jurisdiction]</span> &middot; <span class="ph">[70%]</span> owned &middot; open pit</div>
+        <div class="bar"><i style="width:51%"></i></div>
+        <div class="kv"><span>2026 guidance</span><span class="ph">[270 koz]</span></div>
+        <div class="kv"><span>AISC</span><span class="ph">[$1,240/oz]</span></div>
+        <div class="kv"><span>Mine life</span><span class="ph">[6 yrs]</span></div>
+      </div>
+      <div class="asset">
+        <div class="arow"><h4 class="ph">[Asset name]</h4><span class="tag dev">Development</span></div>
+        <div class="meta"><span class="ph">[Jurisdiction]</span> &middot; <span class="ph">[100%]</span> owned &middot; PEA stage</div>
+        <div class="bar"><i style="width:22%" class="dim"></i></div>
+        <div class="kv"><span>NPV (5%)</span><span class="ph">[$740 M]</span></div>
+        <div class="kv"><span>IRR at $2,600/oz</span><span class="ph">[27%]</span></div>
+        <div class="kv"><span>First production</span><span class="ph">[2030E]</span></div>
+      </div>
+    </div>
+    <p class="note mt">Reserve and resource figures should carry a technical report footnote and effective date once real data is in place.</p>
+  </section>
+
+  <!-- INVESTORS -->
+  <section class="page" id="page-investors">
+    <div class="phead">
+      <div class="eyebrow">Investor centre</div>
+      <h2>Results, reports and share information</h2>
+      <p class="lead">The page shareholders actually use. Keep the order predictable: results first, then reports, then share structure, then the disclaimer.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Production and costs</h3>
+        <div class="legend">
+          <span><i style="background:#c9a227"></i>Gold production (koz)</span>
+          <span><i style="background:#6b7280"></i>AISC ($/oz)</span>
+        </div>
+        <div style="position:relative;width:100%;height:240px"><canvas id="c1"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>Financial highlights</h3>
+        <table class="tbl">
+          <tr><th>Metric</th><th>2026E</th></tr>
+          <tr><td>Revenue</td><td class="ph">[$2.9 B]</td></tr>
+          <tr><td>Operating cash flow</td><td class="ph">[$910 M]</td></tr>
+          <tr><td>Free cash flow</td><td class="ph">[$410 M]</td></tr>
+          <tr><td>Net debt / EBITDA</td><td class="ph">[0.4x]</td></tr>
+          <tr><td>Shares outstanding</td><td class="ph">[412 M]</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <h3 class="sh">Reports &amp; filings</h3>
+    <div class="doc"><div><div class="ph">[Annual report 2025]</div><div class="meta">PDF &middot; <span class="ph">[4.2 MB]</span></div></div><a href="#" class="link">Download</a></div>
+    <div class="doc"><div><div class="ph">[Q3 2026 MD&amp;A]</div><div class="meta">PDF &middot; <span class="ph">[1.1 MB]</span></div></div><a href="#" class="link">Download</a></div>
+    <div class="doc"><div><div class="ph">[Technical report — Asset 1]</div><div class="meta">PDF &middot; <span class="ph">[6.8 MB]</span></div></div><a href="#" class="link">Download</a></div>
+
+    <h3 class="sh">Share structure</h3>
+    <div class="grid3">
+      <div class="card small"><div class="sv2 ph">[412 M]</div><div class="sl">Shares outstanding</div></div>
+      <div class="card small"><div class="sv2 ph">[428 M]</div><div class="sl">Fully diluted</div></div>
+      <div class="card small"><div class="sv2 ph">[$14.80]</div><div class="sl">Last close</div></div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="page" id="page-news">
+    <div class="phead">
+      <div class="eyebrow">News</div>
+      <h2>News releases</h2>
+      <p class="lead">Chronological, newest first, with the date and a one-line summary. Replace the sample rows with real releases and wire each to a full page.</p>
+    </div>
+    <div class="feed">
+      <a href="#" class="feedrow"><span class="date ph">[12 Dec 2026]</span><span class="ph">[Q4 production of 318 koz; full-year guidance reaffirmed]</span></a>
+      <a href="#" class="feedrow"><span class="date ph">[28 Nov 2026]</span><span class="ph">[Board approves $150 M share buyback]</span></a>
+      <a href="#" class="feedrow"><span class="date ph">[04 Nov 2026]</span><span class="ph">[Drill results extend mineralisation 240 m below current reserve]</span></a>
+      <a href="#" class="feedrow"><span class="date ph">[19 Oct 2026]</span><span class="ph">[Third quarter 2026 results and conference call details]</span></a>
+      <a href="#" class="feedrow"><span class="date ph">[02 Oct 2026]</span><span class="ph">[Asset 3 enters commercial production ahead of schedule]</span></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="page-contact">
+    <div class="phead">
+      <div class="eyebrow">Contact</div>
+      <h2>Talk to us</h2>
+      <p class="lead">Split enquiries by audience — investors, media, and community — so the right desk gets them. Addresses below are placeholders.</p>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Send an enquiry</h3>
+        <div class="field"><label for="f-name">Name</label><input id="f-name" placeholder="Your name"></div>
+        <div class="field"><label for="f-mail">Email</label><input id="f-mail" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label for="f-topic">Topic</label><input id="f-topic" placeholder="Investor relations"></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" rows="4" placeholder="How can we help?"></textarea></div>
+        <button class="btn primary full" id="send">Send enquiry</button>
+        <div class="ok" id="ok" hidden>Message captured. Connect this to a form endpoint to actually deliver it.</div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Investor relations</h3>
+          <p class="body"><span class="ph">[ir@example.com]</span><br><span class="ph">[+1 000 000 0000]</span></p>
+        </div>
+        <div class="card mt">
+          <h3>Head office</h3>
+          <p class="body"><span class="ph">[Street address]</span><br><span class="ph">[City, region, postal code]</span><br><span class="ph">[Country]</span></p>
+        </div>
+        <div class="card mt">
+          <h3>Transfer agent</h3>
+          <p class="body"><span class="ph">[Agent name and contact]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="fgrid">
+      <div>
+        <div class="brand-name ph">[Meridian Gold Corp.]</div>
+        <div class="meta mt6"><span class="ph">[Exchange: ticker]</span></div>
+      </div>
+      <div class="flinks">
+        <a href="#about" data-go="about">About</a>
+        <a href="#operations" data-go="operations">Operations</a>
+        <a href="#investors" data-go="investors">Investors</a>
+        <a href="#contact" data-go="contact">Contact</a>
+      </div>
+    </div>
+    <p class="disc">Forward-looking statements: this site contains forward-looking information including production guidance, cost estimates and project economics. Actual results may differ materially. All figures shown are placeholders and are not an offer to sell or a solicitation to buy securities.</p>
+    <div class="copy">&copy; 2026 <span class="ph">[Legal entity name]</span>. All rights reserved.</div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  var pages = ['home', 'about', 'operations', 'investors', 'news', 'contact'];
+
+  function go(id) {
+    pages.forEach(function (p) {
+      var el = document.getElementById('page-' + p);
+      if (el) el.classList.toggle('on', p === id);
+    });
+    document.querySelectorAll('#nav button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.go === id);
+    });
+    if (id === 'investors') setTimeout(drawChart, 40);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]');
+    if (t) { e.preventDefault(); go(t.dataset.go); }
+  });
+
+  document.getElementById('send').addEventListener('click', function () {
+    document.getElementById('ok').hidden = false;
+  });
+
+  var charted = false;
+  function drawChart() {
+    if (charted || typeof Chart === 'undefined') return;
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var grid = dark ? '#33302a' : '#e5e7eb';
+    var tick = dark ? '#a19d92' : '#6b7280';
+    new Chart(document.getElementById('c1'), {
+      type: 'bar',
+      data: {
+        labels: ['2021', '2022', '2023', '2024', '2025', '2026E'],
+        datasets: [
+          { label: 'Production', data: [940, 1010, 1105, 1180, 1220, 1240], backgroundColor: '#c9a227', borderRadius: 2, yAxisID: 'y' },
+          { label: 'AISC', type: 'line', data: [1020, 1080, 1120, 1165, 1180, 1180], borderColor: '#6b7280', backgroundColor: '#6b7280', borderWidth: 2, pointRadius: 2, tension: 0.3, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: tick, font: { size: 10 } } },
+          y: { position: 'left', grid: { color: grid }, ticks: { color: tick, font: { size: 10 } }, title: { display: true, text: 'koz', color: tick, font: { size: 10 } } },
+          y1: { position: 'right', grid: { display: false }, ticks: { color: tick, font: { size: 10 } }, title: { display: true, text: '$/oz', color: tick, font: { size: 10 } } }
+        }
+      }
+    });
+    charted = true;
+  }
+
+  // deep-link support
+  var start = location.hash.replace('#', '');
+  if (pages.indexOf(start) > -1) go(start);
+</script>
+</body>
+</html>
